@@ -144,11 +144,11 @@ def main() -> None:
 
             if result.rc == mqtt.MQTT_ERR_SUCCESS:
                 logger.info(
-                    "📤  %-20s  PM2.5=%5.1f  PM10=%6.1f  NO2=%5.1f  "
+                    "📤  %-20s  PM2.5=%5.1f  PM10=%6.1f  NO2=%5.1f  CO=%5.1f  "
                     "Temp=%4.1f°C  Hum=%4.1f%%",
-                    sensor["name"], 
-                    reading["pm25"], reading["pm10"], reading["no2"],
-                    reading["temperature"], reading["humidity"],
+                    city["name"], sensor["name"], 
+                    reading["pm25"], reading["pm10"], reading["no2"], reading["co"],
+                    reading["temperature"], reading["humidity"], 
                 )
             else:
                 logger.warning(
