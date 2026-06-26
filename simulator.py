@@ -39,10 +39,10 @@ logger = logging.getLogger("emap-simulator")
 def _random(lo: float, hi: float, decimals: int = 3) -> float:
     return round(random.uniform(lo, hi), decimals)
 
-def generate_reading(sensor_id: str) -> dict:
+def generate_reading(sensor_name: str) -> dict:
     """Génère des mesures environnementales réalistes."""
     return {
-        "sensor":  sensor_id,
+        "sensor":  sensor_name,
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "pm25": _random(2.0, 80.0),
         "pm10": _random(5.0, 150.0),
@@ -106,8 +106,8 @@ def main() -> None:
     # --- Boucle principale de publication ─────────────────────────────────────
     while True:
         for sensor in SENSORS:
-            topic = build_topic(sensor["ville"], sensor["id"])
-            reading = generate_reading(sensor["id"])
+            topic = build_topic(sensor["ville"], sensor["name"])
+            reading = generate_reading(sensor["name"])
             payload = json.dumps(reading, ensure_ascii=False)
             
             result = client.publish(topic, payload, qos=1)
