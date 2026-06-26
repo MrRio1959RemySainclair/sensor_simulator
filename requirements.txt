@@ -1,0 +1,17 @@
+# ── Framework Django ──────────────────────────────────────────────────────────
+channels[daphne]==4.0.0
+dj-database-url==3.1.2
+django-cors-headers==4.9.0
+python-decouple==3.8
+Django==6.0.4
+djangorestframework==3.16.1
+gunicorn==25.3.0
+psycopg2-binary==2.9.11
+whitenoise[brotli]==6.12.0
+
+# ── MQTT ────────────────────────────────────────────────────────────
+paho-mqtt==2.1.0
+
+# ── Channel layer Redis (optionnel) ───────────────────────────────────────────
+# Décommenter si REDIS_URL est défini (mode multi-processus avec mqtt_listener séparé)
+# channels_redis==4.2.0
