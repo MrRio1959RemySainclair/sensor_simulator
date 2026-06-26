@@ -6,47 +6,32 @@ MQTT_PORT     = int(os.getenv("MQTT_PORT", "8883"))
 MQTT_USERNAME = os.getenv("MQTT_USERNAME", "")
 MQTT_PASSWORD = os.getenv("MQTT_PASSWORD", "")
 
-# ── Authentification EMAP ──────────────────────────────────────────────────────
-API_KEY = os.getenv("EMAP_API_KEY", "REMPLACEZ_PAR_VOTRE_CLE_API")
-
 # ── Topic MQTT ─────────────────────────────────────────────────────────────────
-TOPIC_PREFIX = os.getenv("MQTT_TOPIC_PREFIX", "emap/reading")
+# Nouveau préfixe par défaut pour correspondre à votre demande
+TOPIC_PREFIX = os.getenv("MQTT_TOPIC_PREFIX", "pollution/reading")
 
-# ── Capteurs — chargement dynamique ───────────────────────────────────────────
-# Lit automatiquement SENSOR_1_*, SENSOR_2_*, SENSOR_3_*, SENSOR_N_*
-# Ajoute autant de capteurs que tu veux dans .env, sans modifier ce fichier.
+# ── Capteurs et Villes — Chargement dynamique lié ─────────────────────────────
+# Lit automatiquement SENSOR_1_ID, SENSOR_1_NAME, SENSOR_1_VILLE dans votre .env
 SENSORS = []
-CITIES = []
 i = 1
 while True:
     sensor_id = os.getenv(f"SENSOR_{i}_ID", "").strip()
-    city_id = os.getenv(f"CITIES_{i}_ID", "").strip()
     if not sensor_id:
-        break  # plus de capteur trouvé → on arrête
+        break  # plus de capteur trouvé → on arrête la boucle
+        
+    # Lecture des informations du capteur et de sa ville associée
     SENSORS.append({
-        "id":   sensor_id,
-        "name": os.getenv(f"SENSOR_{i}_NAME", f"Capteur {i}"),
-    })
-    if not city_id:
-        break  # plus de capteur trouvé → on arrête
-    CITIES.append({
-        "id":   city_id,
-        "name": os.getenv(f"CITIES_{i}_NAME", f"Capteur {i}"),
+        "id":    sensor_id,
+        "name":  os.getenv(f"SENSOR_{i}_NAME", f"Capteur {i}"),
+        "ville": os.getenv(f"SENSOR_{i}_VILLE", "ville-inconnue").strip()
     })
     i += 1
 
+# Fallback si aucune variable n'est définie dans votre environnement (.env)
 if not SENSORS:
-    # Fallback si aucune variable définie
     SENSORS = [
-        {"id": "00000000-0000-0000-0000-000000000001", "name": "Capteur Alpha"},
-        {"id": "00000000-0000-0000-0000-000000000002", "name": "Capteur Beta"},
-    ]
-
-if not CITIES:
-    # Fallback si aucune variable définie
-    CITIES = [
-        {"id": "00000000-0000-0000-0000-000000000001", "name": "Ville Alpha"},
-        {"id": "00000000-0000-0000-0000-000000000002", "name": "Ville Beta"},
+        {"id": "capteur-alpha", "name": "Capteur Alpha", "ville": "Paris"},
+        {"id": "capteur-beta",  "name": "Capteur Beta",  "ville": "Lyon"},
     ]
 
 # ── Fréquence de publication ───────────────────────────────────────────────────
